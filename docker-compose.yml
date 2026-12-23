@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      CI_ENVIRONMENT: development
+      app_baseURL: http://localhost:8080/
+      database_default_hostname: db
+      database_default_database: polban
+      database_default_username: root
+      database_default_password: rahasia
+      database_default_DBDriver: MySQLi
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: rahasia
+      MARIADB_DATABASE: polban
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
